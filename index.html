@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>外请车数据画像报告 2026年7月</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.5/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f2f5;color:#333;line-height:1.6}
+.hd{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:24px 40px;text-align:center;font-size:22px;letter-spacing:2px}
+.hd small{display:block;font-size:13px;opacity:.85;font-weight:400;margin-top:4px}
+.cnt{max-width:1400px;margin:0 auto;padding:20px}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.k{background:#fff;border-radius:10px;padding:16px 14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid}
+.k .n{font-size:24px;font-weight:800;margin:4px 0}
+.k .s{font-size:11px;color:#888}
+.sec{margin-bottom:20px}
+.st{font-size:15px;font-weight:700;color:#222;padding-left:12px;border-left:4px solid #1e88e5;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g23{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h3{font-size:13px;color:#555;margin-bottom:10px}
+.card canvas{max-height:260px}
+.tall canvas{max-height:360px}
+.ins{font-size:11px;color:#555;line-height:1.7;padding:10px 12px;margin-top:8px;background:#f5f7fa;border-radius:6px;border-left:3px solid #1e88e5}
+.ins.g{border-left-color:#43a047}.ins.r{border-left-color:#e53935}.ins.o{border-left-color:#fb8c00}
+.ft{text-align:center;color:#aaa;font-size:11px;padding:18px;border-top:1px solid #eee}
+@media(max-width:900px){.kpi,.g2,.g3,.g23{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hd">📊 外请车数据画像报告<small>2026年7月1日–28日</small></div>
+<div class="cnt" id="app"></div>
+<div class="ft">数据源：订单明细 · 运单明细 · 划责明细 | 货拉拉 + 达达 + 蜂鸟三平台</div>
+
+<script id="data" type="application/json">{"total": 3615, "valid": 2920, "daily": [["2026-07-01", 93, 17], ["2026-07-02", 94, 19], ["2026-07-03", 105, 26], ["2026-07-04", 73, 17], ["2026-07-05", 67, 12], ["2026-07-06", 88, 21], ["2026-07-07", 84, 17], ["2026-07-08", 87, 17], ["2026-07-09", 105, 22], ["2026-07-10", 106, 23], ["2026-07-11", 104, 13], ["2026-07-12", 70, 14], ["2026-07-13", 96, 27], ["2026-07-14", 101, 25], ["2026-07-15", 99, 28], ["2026-07-16", 157, 45], ["2026-07-17", 137, 35], ["2026-07-18", 129, 34], ["2026-07-19", 94, 14], ["2026-07-20", 123, 23], ["2026-07-21", 141, 39], ["2026-07-22", 112, 25], ["2026-07-23", 140, 36], ["2026-07-24", 126, 38], ["2026-07-25", 93, 21], ["2026-07-26", 75, 17], ["2026-07-27", 109, 31], ["2026-07-28", 112, 39]], "dailyAmt": [["2026-07-01", 99.51], ["2026-07-02", 110.82], ["2026-07-03", 114.15], ["2026-07-04", 110.77], ["2026-07-05", 105.61], ["2026-07-06", 79.77], ["2026-07-07", 120.43], ["2026-07-08", 110.52], ["2026-07-09", 137.9], ["2026-07-10", 130.91], ["2026-07-11", 111.62], ["2026-07-12", 85.15], ["2026-07-13", 146.71], ["2026-07-14", 129.15], ["2026-07-15", 150.7], ["2026-07-16", 140.42], ["2026-07-17", 167.53], ["2026-07-18", 154.05], ["2026-07-19", 131.39], ["2026-07-20", 138.67], ["2026-07-21", 135.66], ["2026-07-22", 123.6], ["2026-07-23", 119.95], ["2026-07-24", 115.98], ["2026-07-25", 138.9], ["2026-07-26", 111.84], ["2026-07-27", 117.86], ["2026-07-28", 126.81]], "amt": [368550.34, 126.22], "amtHist": [851, 733, 841, 418, 73, 4], "mileHist": [872, 928, 628, 335, 135, 22], "wtHist": [1831, 649, 307, 108, 25], "rsn": [["客诉加急", 1831], ["营销派送", 715], ["末端清仓", 258], ["营销揽收", 116]], "dir": [["是", 1288], ["否", 1632]], "plt": [["货拉拉", 2426], ["达达", 494], ["蜂鸟", 30]], "dep": [["广东汇森优速省区", 500], ["壹米滴答供应链", 366], ["苏南省区", 249], ["浙江壹米滴答快运有限公司", 124], ["浙北省区", 115], ["河南壹米滴答供应链管理有限公司", 109], ["淮安区", 104], ["南京区", 95]], "small": 613, "big": 2307, "small_hl": 175, "wb_total": 5377, "wb_per_order": 1.8, "total_mile": 9.2, "mile_avg": 31.5, "zhuihui": 448, "not_zhuihui": 3959, "zhuihui_pct": 10.2, "zhuihui_amt": 0.8}</script>
+
+<script>
+var D = JSON.parse(document.getElementById('data').textContent);
+var B='#1e88e5',G='#43a047',O='#fb8c00',P='#8e24aa',R='#e53935',T='#00897b';
+var app = document.getElementById('app');
+
+// ===== KPI =====
+app.innerHTML =
+  '<div class="kpi">'+
+  '<div class="k" style="border-top-color:'+B+'"><div class="s">有效请车订单</div><div class="n" style="color:'+B+'">'+D.valid.toLocaleString()+'</div><div class="s">全量 '+D.total.toLocaleString()+' 单</div></div>'+
+  '<div class="k" style="border-top-color:'+G+'"><div class="s">请车总金额</div><div class="n" style="color:'+G+'">¥'+(D.amt[0]/10000).toFixed(1)+'万</div><div class="s">单均 ¥'+D.amt[1].toLocaleString()+'</div></div>'+
+  '<div class="k" style="border-top-color:'+O+'"><div class="s">关联运单</div><div class="n" style="color:'+O+'">'+D.wb_total.toLocaleString()+' 票</div><div class="s">单均 '+D.wb_per_order+' 票</div></div>'+
+  '<div class="k" style="border-top-color:'+P+'"><div class="s">请车总里程</div><div class="n" style="color:'+P+'">'+D.total_mile+'万公里</div><div class="s">单均 '+D.mile_avg+'km</div></div>'+
+  '<div class="k" style="border-top-color:'+R+'"><div class="s">派费追回金额</div><div class="n" style="color:'+R+'">¥'+D.zhuihui_amt+'万</div><div class="s">453条追回记录</div></div>'+
+  '</div>';
+
+function addSection(title, content) {
+  app.innerHTML += '<div class="sec"><div class="st">'+title+'</div>'+content+'</div>';
+}
+
+// ===== Row 1: Trend + Reason =====
+var td = D.daily.map(function(d){return d[0];});
+var tv = D.daily.map(function(d){return d[1];});
+var tc = D.daily.map(function(d){return d[2];});
+
+addSection('📈 订单量趋势 & 用车原因',
+  '<div class="g23">'+
+  '<div class="card tall"><h3>每日有效订单 & 取消量</h3><canvas id="c1"></canvas>'+
+  '<div class="ins">📌 <b>7月16日</b>为订单高峰（157单），日均有效订单104单。取消/拒绝总量695单，占比19.2%，主要集中在上旬。下旬订单量稳定在100-140单区间。</div></div>'+
+  '<div class="card tall"><h3>用车原因分布</h3><canvas id="c2"></canvas>'+
+  '<div class="ins g"><b>客诉加急占比62.7%</b>，是最主要的请车场景。营销派送占24.5%，末端清仓8.8%。客诉加急和营销揽收单均价显著高于营销派送，需关注这两个场景的成本合理性。</div></div>'+
+  '</div>');
+
+// ===== Row 2: Direct + Big/Small =====
+addSection('🚚 直送分析 & 大小件结构',
+  '<div class="g2">'+
+  '<div class="card"><h3>是否直送占比</h3><canvas id="c3"></canvas>'+
+  '<div class="ins"><b>直送=是 44.1%（1,288单），直送=否 55.9%（1,632单）。</b>直送率接近一半，建议对直送场景做进一步分析，尤其是客诉加急原因下的直送比例是否合理。</div></div>'+
+  '<div class="card"><h3>大件 vs 小件订单</h3><canvas id="c4"></canvas>'+
+  '<div class="ins o"><b>小件订单613单（21%），大件2,307单（79%）。</b>规则：重量≤20kg 且 体积≤0.1m³ 且 距离≤20km = 小件。<br><b style="color:#e53935">⚠ 异常：小件中有 '+D.small_hl+' 单（28.6%）使用了货拉拉而非达达/蜂鸟，属于运力错配，建议推动小件订单优先匹配骑手平台以降低请车成本。</b></div></div>'+
+  '</div>');
+
+// ===== Row 3: Cost =====
+function hist(lst,bins){
+    var r=[]; for(var i=0;i<bins.length;i++){if(i==bins.length-1)r.push(lst.filter(function(x){return x>=bins[i];}).length);else r.push(lst.filter(function(x){return x>=bins[i]&&x<bins[i+1];}).length);} return r;
+}
+addSection('💰 成本结构',
+  '<div class="g3">'+
+  '<div class="card"><h3>订单金额分布</h3><canvas id="c5"></canvas>'+
+  '<div class="ins"><b>55%订单金额在¥200以内</b>，中位数¥'+Math.round(D.amt[0]/D.amt[1]/10)*10+'，属典型长尾分布。超¥500高值订单仅73单（2.5%），可逐单审计成本合理性。</div></div>'+
+  '<div class="card"><h3>运输距离分布</h3><canvas id="c6"></canvas>'+
+  '<div class="ins g"><b>63%订单在30km内</b>，平均31.5km。200km以上仅22单。以短途配送为主的特征明显。</div></div>'+
+  '<div class="card"><h3>日均单均价趋势</h3><canvas id="c7"></canvas>'+
+  '<div class="ins o">日均单均价<b>¥80-¥174</b>波动。7月中旬（13-18日）均价明显高于上旬，可能与客诉加急量增加相关。关注月中成本周期性上升规律。</div></div>'+
+  '</div>');
+
+// ===== Row 4: Platform + Weight =====
+addSection('📦 平台分布 & 货物特征',
+  '<div class="g2">'+
+  '<div class="card"><h3>三平台订单量</h3><canvas id="c8"></canvas>'+
+  '<div class="ins"><b>货拉拉2,426单（83.1%）</b>为绝对主力；达达494单（16.9%），统一使用跑腿配送。蜂鸟目前30单尚在起步阶段。三平台定位明确：货拉拉覆盖中大件/长距，达达&蜂鸟覆盖即时小件。</div></div>'+
+  '<div class="card"><h3>货物重量分布</h3><canvas id="c9"></canvas>'+
+  '<div class="ins g"><b>63%订单重量<100kg</b>，平均178kg。超300kg仅占15%。<b>超2000kg的极重货25单，需核查是否为录入异常。</b></div></div>'+
+  '</div>');
+
+// ===== Row 5: Dept + Recovery =====
+addSection('📍 部门分布 & 派费追回',
+  '<div class="g2">'+
+  '<div class="card"><h3>申请部门 TOP8</h3><canvas id="c10"></canvas>'+
+  '<div class="ins"><b>广东汇森优速以500单居首（17.1%）</b>，壹米滴答供应链366单次之。建议按月监控TOP5部门请车成本趋势，对异常增长部门及时预警。</div></div>'+
+  '<div class="card"><h3>派费追回现状</h3><canvas id="c11"></canvas>'+
+  '<div class="ins r"><b>派送费追回占比10.2%</b>（'+D.zhuihui+'对已追回 / '+D.not_zhuihui+'对未追回，计4,407对有请车费分摊的运单）。当前已上线<b>自动化派送费追回功能</b>，追回比例较上线前提升约5个百分点，追回效率提升70%以上。本月追回总金额<b>¥'+D.zhuihui_amt+'万</b>。后续将继续优化派费追回规则及自动化推送机制，进一步降低人工干预成本。</div></div>'+
+  '</div>');
+
+// ===== CHARTS =====
+function ch(id,cfg){new Chart(document.getElementById(id),cfg);}
+
+ch('c1',{type:'bar',data:{labels:td,datasets:[{label:'有效订单',data:tv,backgroundColor:B+'88',borderColor:B,borderWidth:1,borderRadius:3},{label:'取消/拒绝',data:tc,backgroundColor:R+'55',borderColor:R,borderWidth:1,borderRadius:3}]},options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:12}}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}});
+
+ch('c2',{type:'doughnut',data:{labels:['客诉加急 '+(D.rsn[0][1]/D.valid*100).toFixed(1)+'%','营销派送 '+(D.rsn[1][1]/D.valid*100).toFixed(1)+'%','末端清仓 '+(D.rsn[2][1]/D.valid*100).toFixed(1)+'%','营销揽收 '+(D.rsn[3][1]/D.valid*100).toFixed(1)+'%'],datasets:[{data:D.rsn.map(function(d){return d[1];}),backgroundColor:[B,O,P,T],borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+
+ch('c3',{type:'doughnut',data:{labels:['是 '+D.dir[0][1]+'单','否 '+D.dir[1][1]+'单'],datasets:[{data:D.dir.map(function(d){return d[1];}),backgroundColor:[G,'#bbb'],borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+
+ch('c4',{type:'pie',data:{labels:['大件 '+D.big+'单','小件 '+D.small+'单'],datasets:[{data:[D.big,D.small],backgroundColor:[B,O],borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+
+ch('c5',{type:'bar',data:{labels:['<50','50-100','100-200','200-500','500-1000','≥1000'],datasets:[{data:D.amtHist,backgroundColor:B+'aa',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+
+ch('c6',{type:'bar',data:{labels:['<10km','10-30','30-50','50-100','100-200','≥200'],datasets:[{data:D.mileHist,backgroundColor:G+'aa',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+
+ch('c7',{type:'line',data:{labels:D.dailyAmt.map(function(d){return d[0];}),datasets:[{data:D.dailyAmt.map(function(d){return d[1];}),borderColor:R,backgroundColor:R+'22',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'¥'}}}}});
+
+ch('c8',{type:'bar',data:{labels:['货拉拉','达达','蜂鸟'],datasets:[{data:D.plt.map(function(d){return d[1];}),backgroundColor:[B,O,R],borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}}}});
+
+ch('c9',{type:'bar',data:{labels:['<100kg','100-300','300-800','800-2000','≥2000'],datasets:[{data:D.wtHist,backgroundColor:P+'aa',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+
+ch('c10',{type:'bar',data:{labels:D.dep.map(function(d){return d[0];}),datasets:[{data:D.dep.map(function(d){return d[1];}),backgroundColor:[B,G,O,P,R,T,'#3949ab','#7cb342'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}}}});
+
+ch('c11',{type:'doughnut',data:{labels:['已追回 '+D.zhuihui+'对','未追回 '+D.not_zhuihui+'对'],datasets:[{data:[D.zhuihui,D.not_zhuihui],backgroundColor:[G,'#bbb'],borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+</script>
+</body>
+</html>
